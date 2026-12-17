@@ -1,4 +1,33 @@
 'use strict';
+const formVideos = {
+  "press": "I9UGs5ixSnk",
+  "push": "WDIpL0pjun0",
+  "row": "yl9mfRPICwk",
+  "curl": "lDKwWXnzxDY",
+  "hammer": "3Jg2F7DcEAc",
+  "raise": "6a-sO62TN5E",
+  "tri": "1Yv9K95xdWE",
+  "wall": "jAUeJV4TCus",
+  "squat": "Pw6x-xj7xow",
+  "goblet": "JxhPHvR88rw",
+  "split": "iYE6eIaL2G4",
+  "reverse": "0SHCQLa-gms",
+  "bridge": "R1OXPHRqehw",
+  "calf": "cqDMYUaIXvw",
+  "hip": "g9FtnmsIYgI",
+  "clam": "Rh1DAGZTkBc",
+  "heel": "UN2cAhJCWTE",
+  "bird": "LaLKNS7mxrk",
+  "march": "_Ox0N-Ab3Sc",
+  "step": "mSX_hByjKFc",
+  "scap": "dmj4HXLBtJg",
+  "ankle": "CRgmHELYh3A",
+  "breath": "9jpchJcKivk",
+  "reach": "CC0Lbl5MRkI",
+  "balance": "rjDSlhc3eE8",
+  "side": "kXJlJcxVles",
+  "marchiso": "0DsWtB2HR6U"
+};
 const $=id=>document.getElementById(id);
 const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
 const current=localDate(), todayIndex=plan.findIndex(d=>d.date===current), base=todayIndex<0?(current<plan[0].date?0:plan.length-1):todayIndex;
@@ -28,7 +57,9 @@ function choose(i, scroll=false){
  $('cue').textContent=easy?'Skip anything uncomfortable. Rest as needed.':'Rest 45–90 seconds between sets. Add reps first, not strain.';
  const list=$('exercises');list.replaceChildren();
  d.ex.forEach((key,j)=>{const m=moves[key], item=document.createElement('div'), ch=document.createElement('input'), col=document.createElement('div'), lab=document.createElement('label'), tip=document.createElement('p'), r=document.createElement('span');
- item.className='exercise';ch.type='checkbox';ch.id='rep-'+j;ch.checked=!!log[d.date]?.moves?.[key];lab.htmlFor=ch.id;lab.textContent=m[0];tip.textContent=m[1]+' · '+m[3];r.className='reps';r.textContent=m[2];col.append(lab,tip);item.append(ch,col,r);list.append(item);
+ item.className='exercise';ch.type='checkbox';ch.id='rep-'+j;ch.checked=!!log[d.date]?.moves?.[key];lab.htmlFor=ch.id;lab.textContent=m[0];tip.textContent=m[1]+' · '+m[3];r.className='reps';r.textContent=m[2];col.append(lab,tip);
+ const demo=document.createElement('a');demo.href='https://www.youtube.com/watch?v='+formVideos[key];demo.target='_blank';demo.rel='noopener noreferrer';demo.textContent='Watch form on YouTube';demo.setAttribute('aria-label','Watch '+m[0]+' form on YouTube (opens in a new tab)');col.append(demo);
+ item.append(ch,col,r);list.append(item);
  ch.onchange=()=>{const a=log[d.date]??={};(a.moves??={})[key]=ch.checked;persist();};
  });
  const b=$('done');b.setAttribute('aria-pressed',!!log[d.date]?.done);b.textContent=log[d.date]?.done?'Done ✓ · Undo':'Mark workout done';b.onclick=()=>{const a=log[d.date]??={};a.done=!a.done;persist();choose(active);$('say').textContent=a.done?'Workout marked complete.':'Workout completion cleared.';b.focus();};
